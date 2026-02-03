@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maid Visa Cost Calculator - Imdad Center</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.5;
+            color: #1e293b;
+        }
+
+        .calculator-section {
+            padding: 4rem 1rem;
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 50%, #e0f2fe 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 48rem;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .badge svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #0284c7;
+        }
+
+        .badge span {
+            color: #0369a1;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 0.75rem;
+        }
+
+        .header p {
+            color: #475569;
+            font-size: 1.125rem;
+        }
+
+        /* Cost Cards */
+        .cost-cards {
+            display: grid;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cost-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .cost-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .cost-card-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .cost-card-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .icon-box {
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+        }
+
+        .icon-box.sky { background: #e0f2fe; }
+        .icon-box.purple { background: #f3e8ff; }
+        .icon-box.amber { background: #fef3c7; }
+
+        .icon-box svg {
+            width: 1.75rem;
+            height: 1.75rem;
+        }
+
+        .icon-box.sky svg { color: #0284c7; }
+        .icon-box.purple svg { color: #9333ea; }
+        .icon-box.amber svg { color: #d97706; }
+
+        .cost-card-title {
+            color: #334155;
+            font-weight: 600;
+            font-size: 1.125rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .cost-card-subtitle {
+            color: #64748b;
+            font-size: 0.875rem;
+        }
+
+        .cost-card-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .currency {
+            color: #475569;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .amount {
+            font-size: 1.875rem;
+            font-weight: 800;
+        }
+
+        .amount.sky { color: #0284c7; }
+        .amount.purple { color: #9333ea; }
+        .amount.amber { color: #d97706; }
+
+        /* Payment Method Section */
+        .payment-section {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-section h3 {
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .payment-section h3 svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: #0ea5e9;
+        }
+
+        .payment-section > p {
+            color: #475569;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .payment-buttons {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .payment-buttons {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .payment-btn {
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 3px solid #e5e7eb;
+            background: white;
+        }
+
+        .payment-btn:hover {
+            border-color: #10b981;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .payment-btn.selected-monthly {
+            border-color: #10b981;
+            background: #ecfdf5;
+        }
+
+        .payment-btn.selected-full {
+            border-color: #10b981;
+            background: #fffbeb;
+        }
+
+        .payment-btn-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .payment-icon {
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            margin-top: 0.25rem;
+        }
+
+        .payment-icon.emerald { background: #d1fae5; }
+        .payment-icon.amber { background: #fef3c7; }
+
+        .payment-icon svg {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        .payment-icon.emerald svg { color: #059669; }
+        .payment-icon.amber svg { color: #d97706; }
+
+        .payment-btn-title {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+        }
+
+        .payment-btn-desc {
+            color: #475569;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-btn-tag {
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .payment-btn-tag.emerald { color: #059669; }
+        .payment-btn-tag.amber { color: #d97706; }
+
+        /* Total Banner */
+        .total-banner {
+            background: linear-gradient(135deg, #10b981 0%, #22c55e 50%, #059669 100%);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: pulse-green 2s ease-in-out infinite;
+            display: none;
+        }
+
+        .total-banner.show {
+            display: block;
+        }
+
+        @keyframes pulse-green {
+            0%, 100% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.4); }
+            50% { box-shadow: 0 0 35px rgba(34, 197, 94, 0.6); }
+        }
+
+        .total-banner-content {
+            text-align: center;
+        }
+
+        .total-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            margin-bottom: 0.75rem;
+        }
+
+        .total-badge svg {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+
+        .total-badge span {
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .total-amount {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .total-amount .currency {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .total-amount .value {
+            font-size: 3.75rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+        }
+
+        .total-banner-subtitle {
+            color: #d1fae5;
+            font-size: 1rem;
+        }
+
+        /* Payment Breakdown */
+        .breakdown-section {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .breakdown-section.show {
+            display: block;
+        }
+
+        .breakdown-section h3 {
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .breakdown-section h3 svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: #0ea5e9;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .breakdown-item span:first-child {
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .breakdown-item span:last-child {
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .breakdown-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: #ecfdf5;
+            border-radius: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .breakdown-total span:first-child {
+            color: #064e3b;
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .breakdown-total span:last-child {
+            color: #047857;
+            font-weight: 800;
+            font-size: 1.5rem;
+        }
+
+        .breakdown-note {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .breakdown-note.sky {
+            background: #e0f2fe;
+        }
+
+        .breakdown-note.amber {
+            background: #fef3c7;
+        }
+
+        .breakdown-note p {
+            font-size: 0.875rem;
+        }
+
+        .breakdown-note.sky p {
+            color: #075985;
+        }
+
+        .breakdown-note.amber p {
+            color: #92400e;
+        }
+
+        /* Info Box */
+        .info-box {
+            margin-top: 1rem;
+            background: #e0f2fe;
+            border-left: 4px solid #38bdf8;
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+        }
+
+        .info-box-content {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .info-box svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: #0284c7;
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+        }
+
+        .info-box h4 {
+            color: #0c4a6e;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-box ul {
+            list-style: none;
+            color: #075985;
+            font-size: 0.875rem;
+        }
+
+        .info-box li {
+            margin-bottom: 0.25rem;
+        }
+
+        @media (max-width: 640px) {
+            .header h2 {
+                font-size: 1.75rem;
+            }
+
+            .cost-card-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .cost-card-right {
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .total-amount .value {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="calculator-section">
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <div class="badge">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                    <span>Imdad Center</span>
+                </div>
+                <h2>Maid Visa Cost Calculator</h2>
+                <p>Calculate your total visa processing costs</p>
+            </div>
+
+            <!-- Cost Cards -->
+            <div class="cost-cards">
+                <!-- Visa Cost -->
+                <div class="cost-card">
+                    <div class="cost-card-content">
+                        <div class="cost-card-left">
+                            <div class="icon-box sky">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="cost-card-title">Visa processing fee</div>
+                                <p class="cost-card-subtitle">2 Year Worker Visa Cost</p>
+                            </div>
+                        </div>
+                        <div class="cost-card-right">
+                            <span class="currency">AED</span>
+                            <span class="amount sky" id="visa-cost">6,999.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VAT -->
+                <div class="cost-card">
+                    <div class="cost-card-content">
+                        <div class="cost-card-left">
+                            <div class="icon-box purple">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="cost-card-title">VAT (5%)</div>
+                                <p class="cost-card-subtitle">Value added tax</p>
+                            </div>
+                        </div>
+                        <div class="cost-card-right">
+                            <span class="currency">AED</span>
+                            <span class="amount purple" id="vat-cost">349.95</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Fee -->
+                <div class="cost-card">
+                    <div class="cost-card-content">
+                        <div class="cost-card-left">
+                            <div class="icon-box amber">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="cost-card-title">Admin Fee <span style="font-weight: 400; font-size: 0.875rem;">(Monthly AED 160 VAT Inc)</span></div>
+                                <p class="cost-card-subtitle">WPS (Worker Protection System) Processing</p>
+                            </div>
+                        </div>
+                        <div class="cost-card-right">
+                            <span class="currency">AED</span>
+                            <span class="amount amber" id="admin-cost">3,840.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Method Selection -->
+            <div class="payment-section">
+                <h3>
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                    </svg>
+                    Select Your Payment Method
+                </h3>
+                <p>👆 <strong>Click here</strong> to choose your preferred payment option</p>
+                
+                <div class="payment-buttons">
+                    <!-- Monthly Payment Button -->
+                    <button class="payment-btn" id="monthly-btn" onclick="selectPayment('monthly')">
+                        <div class="payment-btn-content">
+                            <div class="payment-icon emerald">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="payment-btn-title">Pay Monthly</div>
+                                <p class="payment-btn-desc">AED 160/month for 24 months</p>
+                                <div class="payment-btn-tag emerald">💰 Easy installments</div>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Full Payment Button -->
+                    <button class="payment-btn" id="full-btn" onclick="selectPayment('full')">
+                        <div class="payment-btn-content">
+                            <div class="payment-icon amber">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="payment-btn-title">Pay At Once</div>
+                                <p class="payment-btn-desc">One-time full payment</p>
+                                <div class="payment-btn-tag amber">✅ Pay and done</div>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Total Cost Banner -->
+            <div class="total-banner" id="total-banner">
+                <div class="total-banner-content">
+                    <div class="total-badge">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span id="banner-label">Initial Payment Due</span>
+                    </div>
+                    <div class="total-amount">
+                        <span class="currency">AED</span>
+                        <span class="value" id="total-value">7,508.95</span>
+                    </div>
+                    <p class="total-banner-subtitle" id="banner-subtitle">Then AED 160/month for 23 months</p>
+                </div>
+            </div>
+
+            <!-- Payment Breakdown -->
+            <div class="breakdown-section" id="breakdown-section">
+                <h3>
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
+                    </svg>
+                    Payment Breakdown
+                </h3>
+                
+                <div id="breakdown-content">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Info Note -->
+            <div class="info-box">
+                <div class="info-box-content">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <div>
+                        <h4>What's Included</h4>
+                        <ul>
+                            <li>✅ Complete visa processing and documentation</li>
+                            <li>✅ 2-year free medical insurance coverage</li>
+                            <li>✅ Tawjeeh & Emirates ID</li>
+                            <li>✅ WPS ATM card & Payroll processing</li>
+                            <li>✅ No Deposits</li>
+                            <li>✅ 360 Degree customer support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const costs = {
+            visa: 6999.00,
+            vat: 349.95,
+            admin: 3840.00,
+            monthlyPayment: 160.00
+        };
+
+        let selectedPayment = null;
+
+        function formatCurrency(value) {
+            return value.toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function getMonthlyInitial() {
+            return costs.visa + costs.vat + costs.monthlyPayment;
+        }
+
+        function getFullPayment() {
+            return costs.visa + costs.vat + costs.admin;
+        }
+
+        function selectPayment(type) {
+            selectedPayment = type;
+
+            // Update button styles
+            const monthlyBtn = document.getElementById('monthly-btn');
+            const fullBtn = document.getElementById('full-btn');
+
+            monthlyBtn.classList.remove('selected-monthly');
+            fullBtn.classList.remove('selected-full');
+
+            if (type === 'monthly') {
+                monthlyBtn.classList.add('selected-monthly');
+            } else {
+                fullBtn.classList.add('selected-full');
+            }
+
+            // Show total banner
+            const totalBanner = document.getElementById('total-banner');
+            const bannerLabel = document.getElementById('banner-label');
+            const totalValue = document.getElementById('total-value');
+            const bannerSubtitle = document.getElementById('banner-subtitle');
+
+            totalBanner.classList.add('show');
+
+            if (type === 'monthly') {
+                bannerLabel.textContent = 'Initial Payment Due';
+                totalValue.textContent = formatCurrency(getMonthlyInitial());
+                bannerSubtitle.textContent = 'Then AED 160/month for 23 months';
+            } else {
+                bannerLabel.textContent = 'Total Amount Due';
+                totalValue.textContent = formatCurrency(getFullPayment());
+                bannerSubtitle.textContent = 'One-time payment • All fees included';
+            }
+
+            // Show breakdown section
+            const breakdownSection = document.getElementById('breakdown-section');
+            const breakdownContent = document.getElementById('breakdown-content');
+
+            breakdownSection.classList.add('show');
+
+            if (type === 'monthly') {
+                breakdownContent.innerHTML = `
+                    <div class="breakdown-item">
+                        <span>Visa Processing Fee</span>
+                        <span>AED ${formatCurrency(costs.visa)}</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>VAT (5%)</span>
+                        <span>AED ${formatCurrency(costs.vat)}</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>First Month Payment</span>
+                        <span>AED ${formatCurrency(costs.monthlyPayment)}</span>
+                    </div>
+                    <div class="breakdown-total">
+                        <span>Upfront Payment</span>
+                        <span>AED ${formatCurrency(getMonthlyInitial())}</span>
+                    </div>
+                    <div class="breakdown-note sky">
+                        <p><strong>Remaining Balance:</strong> AED ${formatCurrency(costs.monthlyPayment * 23)} paid over 23 months (AED ${formatCurrency(costs.monthlyPayment)}/month)</p>
+                    </div>
+                `;
+            } else {
+                breakdownContent.innerHTML = `
+                    <div class="breakdown-item">
+                        <span>Visa Processing Fee</span>
+                        <span>AED ${formatCurrency(costs.visa)}</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>VAT (5%)</span>
+                        <span>AED ${formatCurrency(costs.vat)}</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Admin Fee</span>
+                        <span>AED ${formatCurrency(costs.admin)}</span>
+                    </div>
+                    <div class="breakdown-total">
+                        <span>Total Payment</span>
+                        <span>AED ${formatCurrency(getFullPayment())}</span>
+                    </div>
+                    <div class="breakdown-note amber">
+                        <p>✅ <strong>Pay once and you're done!</strong> No monthly payments required.</p>
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
